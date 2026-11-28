@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f8">
+    <title>Local Legal Research</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <div class="workspace">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Local Legal Research home">
+          <span class="brand-mark" aria-hidden="true">L</span>
+          <span>Local Legal Research</span>
+        </a>
+        <div class="status" role="status" aria-live="polite">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Checking local service...</span>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="conversation" aria-label="Chat transcript">
+          <div class="intro">
+            <p class="eyebrow">PRIVATE WORKSPACE</p>
+            <h1>What would you like to research?</h1>
+            <p>Ask a legal research question to begin a local conversation.</p>
+          </div>
+          <div class="transcript" id="transcript" aria-live="polite" aria-relevant="additions">
+            <p class="empty-state" id="empty-state">Your conversation will appear here.</p>
+          </div>
+          <p class="thinking" id="thinking" hidden>Thinking...</p>
+          <p class="error-message" id="error-message" role="alert" hidden></p>
+        </section>
+
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="message">Your message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows="3"
+            minlength="1"
+            maxlength="4000"
+            placeholder="Write your research question..."
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <span class="input-hint">Up to 4,000 characters</span>
+            <button type="submit" id="send-button">Send</button>
+          </div>
+        </form>
+
+        <footer class="disclaimer">
+          Local research tool only. This is not legal advice.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>
