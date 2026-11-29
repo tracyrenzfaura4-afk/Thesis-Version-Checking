@@ -21,41 +21,87 @@
         </div>
       </header>
 
-      <main class="main">
-        <section class="conversation" aria-label="Chat transcript">
-          <div class="intro">
-            <p class="eyebrow">PRIVATE WORKSPACE</p>
-            <h1>What would you like to research?</h1>
-            <p>Ask a legal research question to begin a local conversation.</p>
-          </div>
-          <div class="transcript" id="transcript" aria-live="polite" aria-relevant="additions">
-            <p class="empty-state" id="empty-state">Your conversation will appear here.</p>
-          </div>
-          <p class="thinking" id="thinking" hidden>Thinking...</p>
-          <p class="error-message" id="error-message" role="alert" hidden></p>
-        </section>
+      <div class="content-layout">
+        <aside class="documents-sidebar" aria-labelledby="documents-title">
+          <h2 id="documents-title">Local Case Documents</h2>
+          <form id="upload-form" class="upload-form">
+            <label for="document-file">Choose a document or image</label>
+            <input id="document-file" name="file" type="file" accept=".pdf,.docx,.png,.jpg,.jpeg">
+            <button type="submit" id="upload-button">Upload</button>
+            <p id="upload-status" class="sidebar-status" role="status" aria-live="polite"></p>
+          </form>
 
-        <form class="composer" id="chat-form">
-          <label class="sr-only" for="message">Your message</label>
-          <textarea
-            id="message"
-            name="message"
-            rows="3"
-            minlength="1"
-            maxlength="4000"
-            placeholder="Write your research question..."
-            required
-          ></textarea>
-          <div class="composer-actions">
-            <span class="input-hint">Up to 4,000 characters</span>
-            <button type="submit" id="send-button">Send</button>
-          </div>
-        </form>
+          <h3>Indexed documents</h3>
+          <ul id="document-list" class="document-list" aria-live="polite"></ul>
 
-        <footer class="disclaimer">
-          Local research tool only. This is not legal advice.
-        </footer>
-      </main>
+          <section id="analysis-card" class="analysis-card" aria-labelledby="analysis-title" hidden>
+            <h3 id="analysis-title">Document Analysis Card</h3>
+            <dl class="analysis-fields">
+              <dt>Filename</dt>
+              <dd id="analysis-filename"></dd>
+              <dt>Content Detected</dt>
+              <dd id="analysis-content-mode"></dd>
+              <dt>Document Type</dt>
+              <dd id="analysis-document-type"></dd>
+              <dt>Date of Case</dt>
+              <dd id="analysis-case-date"></dd>
+              <dt>Case/Ref Number</dt>
+              <dd id="analysis-reference"></dd>
+              <dt>Order/Ruling</dt>
+              <dd id="analysis-order"></dd>
+              <dt>Summary</dt>
+              <dd id="analysis-summary"></dd>
+            </dl>
+            <p id="analysis-warning" class="analysis-warning" hidden></p>
+          </section>
+
+          <form id="search-form" class="search-form">
+            <h3>Test Document Search</h3>
+            <label for="search-query">Search your documents</label>
+            <input id="search-query" name="query" type="search" maxlength="2000"
+              placeholder="Enter a question or phrase" required>
+            <button type="submit" id="search-button">Search</button>
+            <p id="search-status" class="sidebar-status" role="status" aria-live="polite"></p>
+            <ul id="search-results" class="search-results" aria-live="polite"></ul>
+          </form>
+        </aside>
+
+        <main class="main">
+          <section class="conversation" aria-label="Chat transcript">
+            <div class="intro">
+              <p class="eyebrow">PRIVATE WORKSPACE</p>
+              <h1>What would you like to research?</h1>
+              <p>Ask a legal research question to begin a local conversation.</p>
+            </div>
+            <div class="transcript" id="transcript" aria-live="polite" aria-relevant="additions">
+              <p class="empty-state" id="empty-state">Your conversation will appear here.</p>
+            </div>
+            <p class="thinking" id="thinking" hidden>Thinking...</p>
+            <p class="error-message" id="error-message" role="alert" hidden></p>
+          </section>
+
+          <form class="composer" id="chat-form">
+            <label class="sr-only" for="message">Your message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="3"
+              minlength="1"
+              maxlength="4000"
+              placeholder="Write your research question..."
+              required
+            ></textarea>
+            <div class="composer-actions">
+              <span class="input-hint">Up to 4,000 characters</span>
+              <button type="submit" id="send-button">Send</button>
+            </div>
+          </form>
+
+          <footer class="disclaimer">
+            Local research tool only. This is not legal advice.
+          </footer>
+        </main>
+      </div>
     </div>
   </body>
 </html>
